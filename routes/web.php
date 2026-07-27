@@ -22,3 +22,7 @@ Route::get('/skins', function () {
 Route::get('/skins/create', function () {
     return view('skins.create');
 });
+
+Route::get('/skins/1/edit', function () {
+    return view('skins.edit');
+});
