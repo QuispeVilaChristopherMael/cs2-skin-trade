@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@yield('title', 'CS2 Skin Trade')</title>
+
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="bg-neutral-950 text-neutral-100 font-sans min-h-screen flex flex-col">
+
+    {{-- NAVBAR --}}
+    <nav class="bg-neutral-900 border-b border-neutral-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+
+                {{-- Logo --}}
+                <a href="{{ url('/') }}" class="flex items-center gap-2">
+                    <span class="text-orange-500 font-bold text-xl tracking-wide">CS2</span>
+                    <span class="text-neutral-300 font-semibold text-xl">SkinTrade</span>
+                </a>
+
+                {{-- Links principales --}}
+                <div class="hidden md:flex items-center gap-6">
+                    <a href="{{ url('/') }}" class="text-neutral-300 hover:text-orange-500 transition-colors text-sm font-medium">
+                        Catálogo
+                    </a>
+                    <a href="#" class="text-neutral-300 hover:text-orange-500 transition-colors text-sm font-medium">
+                        Mi Inventario
+                    </a>
+                    <a href="#" class="text-neutral-300 hover:text-orange-500 transition-colors text-sm font-medium">
+                        Mercado
+                    </a>
+                </div>
+
+                {{-- Usuario / Auth --}}
+                <div class="flex items-center gap-4">
+                    <a href="#" class="text-neutral-300 hover:text-white text-sm">
+                        Iniciar sesión
+                    </a>
+                    <a href="#" class="bg-orange-600 hover:bg-orange-500 text-white text-sm font-medium px-4 py-2 rounded-md transition-colors">
+                        Registrarse
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    {{-- ALERTAS FLASH --}}
+    <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 mt-4">
+        @if (session('success'))
+            <div class="bg-green-900/40 border border-green-700 text-green-300 px-4 py-3 rounded-md mb-4 text-sm">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        @if (session('error'))
+            <div class="bg-red-900/40 border border-red-700 text-red-300 px-4 py-3 rounded-md mb-4 text-sm">
+                {{ session('error') }}
+            </div>
+        @endif
+
+        @if ($errors->any())
+            <div class="bg-red-900/40 border border-red-700 text-red-300 px-4 py-3 rounded-md mb-4 text-sm">
+                <ul class="list-disc list-inside">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+    </div>
+
+    {{-- CONTENIDO PRINCIPAL --}}
+    <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
+        @yield('content')
+    </main>
+
+    {{-- FOOTER --}}
+    <footer class="bg-neutral-900 border-t border-neutral-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-neutral-500 text-sm">
+            &copy; {{ date('Y') }} CS2 Skin Trade. Proyecto académico.
+        </div>
+    </footer>
+
+</body>
+</html>
