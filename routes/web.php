@@ -18,3 +18,7 @@ Route::get('/skins', function () {
 
     return view('skins.index', compact('skins'));
 });
+
+Route::get('/skins/create', function () {
+    return view('skins.create');
+});
