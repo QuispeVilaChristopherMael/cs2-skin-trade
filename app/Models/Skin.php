@@ -14,7 +14,7 @@ class Skin extends Model
         'name',
         'weapon_type',
         'rarity',
-        'image_path',
+        'image',
     ];
 
     public function userSkins(): HasMany

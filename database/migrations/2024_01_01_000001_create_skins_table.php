@@ -13,7 +13,7 @@ return new class extends Migration
             $table->string('name')->index();
             $table->string('weapon_type')->index();
             $table->string('rarity')->index();
-            $table->string('image_path');
+            $table->text('image')->nullable();
             $table->timestamps();
         });
     }
