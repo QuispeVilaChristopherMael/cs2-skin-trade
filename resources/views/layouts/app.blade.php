@@ -22,25 +22,38 @@
 
                 {{-- Links principales (desktop) --}}
                 <div class="hidden md:flex items-center gap-6">
-                    <a href="{{ url('/') }}" class="text-neutral-300 hover:text-orange-500 transition-colors text-sm font-medium">
+                    <a href="{{ route('skins.index') }}" class="text-neutral-300 hover:text-orange-500 transition-colors text-sm font-medium">
                         Catálogo
                     </a>
-                    <a href="#" class="text-neutral-300 hover:text-orange-500 transition-colors text-sm font-medium">
-                        Mi Inventario
-                    </a>
-                    <a href="#" class="text-neutral-300 hover:text-orange-500 transition-colors text-sm font-medium">
-                        Mercado
-                    </a>
+                    @auth
+                        <a href="{{ route('inventory.index') }}" class="text-neutral-300 hover:text-orange-500 transition-colors text-sm font-medium">
+                            Mi Inventario
+                        </a>
+                        <a href="{{ route('listings.index') }}" class="text-neutral-300 hover:text-orange-500 transition-colors text-sm font-medium">
+                            Mercado
+                        </a>
+                    @endauth
                 </div>
 
                 {{-- Usuario / Auth (desktop) --}}
                 <div class="hidden md:flex items-center gap-4">
-                    <a href="#" class="text-neutral-300 hover:text-white text-sm">
-                        Iniciar sesión
-                    </a>
-                    <a href="#" class="bg-orange-600 hover:bg-orange-500 text-white text-sm font-medium px-4 py-2 rounded-md transition-colors">
-                        Registrarse
-                    </a>
+                    @guest
+                        <a href="{{ route('login') }}" class="text-neutral-300 hover:text-white text-sm">
+                            Iniciar sesión
+                        </a>
+                        <a href="{{ route('register') }}" class="bg-orange-600 hover:bg-orange-500 text-white text-sm font-medium px-4 py-2 rounded-md transition-colors">
+                            Registrarse
+                        </a>
+                    @endguest
+
+                    @auth
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="text-neutral-300 hover:text-white text-sm">
+                                Cerrar sesión
+                            </button>
+                        </form>
+                    @endauth
                 </div>
 
                 {{-- Botón hamburguesa (mobile) --}}
@@ -57,22 +70,35 @@
 
             {{-- Menú desplegable (mobile) --}}
             <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-3">
-                <a href="{{ url('/') }}" class="block text-neutral-300 hover:text-orange-500 transition-colors text-sm font-medium">
+                <a href="{{ route('skins.index') }}" class="block text-neutral-300 hover:text-orange-500 transition-colors text-sm font-medium">
                     Catálogo
                 </a>
-                <a href="#" class="block text-neutral-300 hover:text-orange-500 transition-colors text-sm font-medium">
-                    Mi Inventario
-                </a>
-                <a href="#" class="block text-neutral-300 hover:text-orange-500 transition-colors text-sm font-medium">
-                    Mercado
-                </a>
+                @auth
+                    <a href="{{ route('inventory.index') }}" class="block text-neutral-300 hover:text-orange-500 transition-colors text-sm font-medium">
+                        Mi Inventario
+                    </a>
+                    <a href="{{ route('listings.index') }}" class="block text-neutral-300 hover:text-orange-500 transition-colors text-sm font-medium">
+                        Mercado
+                    </a>
+                @endauth
                 <div class="border-t border-neutral-800 pt-3 flex flex-col gap-2">
-                    <a href="#" class="text-neutral-300 hover:text-white text-sm">
-                        Iniciar sesión
-                    </a>
-                    <a href="#" class="bg-orange-600 hover:bg-orange-500 text-white text-sm font-medium px-4 py-2 rounded-md transition-colors text-center">
-                        Registrarse
-                    </a>
+                    @guest
+                        <a href="{{ route('login') }}" class="text-neutral-300 hover:text-white text-sm">
+                            Iniciar sesión
+                        </a>
+                        <a href="{{ route('register') }}" class="bg-orange-600 hover:bg-orange-500 text-white text-sm font-medium px-4 py-2 rounded-md transition-colors text-center">
+                            Registrarse
+                        </a>
+                    @endguest
+
+                    @auth
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="text-neutral-300 hover:text-white text-sm text-left">
+                                Cerrar sesión
+                            </button>
+                        </form>
+                    @endauth
                 </div>
             </div>
 
