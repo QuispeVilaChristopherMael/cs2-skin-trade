@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Skin;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 
 class SkinController extends Controller
 {
@@ -25,11 +26,38 @@ class SkinController extends Controller
 
         $skins = $query->paginate(12)->appends($request->query());
 
+        foreach ($skins as $skin) {
+            if (empty($skin->image) || ! is_string($skin->image)) {
+                $skin->image = 'https://cdn.statically.io/gh/ByMyKel/counter-strike-image-api/main/assets/econ/default_generated/weapon_ak47_cu_ak47_cobra_light_large.png';
+            }
+        }
+
         return view('catalog.index', compact('skins'));
     }
 
     public function show(Skin $skin)
     {
         return view('catalog.show', compact('skin'));
+    }
+
+    public function proxyImage(Request $request)
+    {
+        $url = $request->query('url');
+
+        if (! $url) {
+            return abort(404);
+        }
+
+        try {
+            $response = Http::get($url);
+
+            if ($response->successful()) {
+                return response($response->body(), 200)
+                    ->header('Content-Type', $response->header('Content-Type') ?? 'image/png');
+            }
+        } catch (\Exception $e) {
+        }
+
+        return redirect('https://placehold.co/400x300/18181b/f97316?text=CS2+Skin');
     }
 }

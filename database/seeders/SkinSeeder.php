@@ -7,14 +7,10 @@ use Illuminate\Database\Seeder;
 
 class SkinSeeder extends Seeder
 {
-    protected array $fallbackImages = [
-        'ak47' => 'https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2MVU36c7hP3G2d0hFUQ0b6rYv4_bNfL5eK2hLu7P41YzVxCvqJc6o2_GtP7AAw6n2b4TQobI7CwO0BQFXfQ8mQeLw9c9H0EZQ0g1r8cEJ0V8p3R8N5rY5FCLN3U1M1R8f0AqJ8JqI1A6d4UR36vQ0s0M8Q/360fx360f',
-        'awp' => 'https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2MVU36c7hP3G2d0hFUQ0b6rYv4_bNfL5eK2hLu7P41YzVxCvqJc6o2_GtP7AAw6n2b4TQobI7CwO0BQFXfQ8mQeLw9c9H0EZQ0g1r8cEJ0V8p3R8N5rY5FCLN3U1M1R8f0AqJ8JqI1A6d4UR36vQ0s0M8Q/360fx360f',
-        'm4a4' => 'https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2MVU36c7hP3G2d0hFUQ0b6rYv4_bNfL5eK2hLu7P41YzVxCvqJc6o2_GtP7AAw6n2b4TQobI7CwO0BQFXfQ8mQeLw9c9H0EZQ0g1r8cEJ0V8p3R8N5rY5FCLN3U1M1R8f0AqJ8JqI1A6d4UR36vQ0s0M8Q/360fx360f',
-        'glock18' => 'https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2MVU36c7hP3G2d0hFUQ0b6rYv4_bNfL5eK2hLu7P41YzVxCvqJc6o2_GtP7AAw6n2b4TQobI7CwO0BQFXfQ8mQeLw9c9H0EZQ0g1r8cEJ0V8p3R8N5rY5FCLN3U1M1R8f0AqJ8JqI1A6d4UR36vQ0s0M8Q/360fx360f',
-        'usps' => 'https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2MVU36c7hP3G2d0hFUQ0b6rYv4_bNfL5eK2hLu7P41YzVxCvqJc6o2_GtP7AAw6n2b4TQobI7CwO0BQFXfQ8mQeLw9c9H0EZQ0g1r8cEJ0V8p3R8N5rY5FCLN3U1M1R8f0AqJ8JqI1A6d4UR36vQ0s0M8Q/360fx360f',
-        'p250' => 'https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2MVU36c7hP3G2d0hFUQ0b6rYv4_bNfL5eK2hLu7P41YzVxCvqJc6o2_GtP7AAw6n2b4TQobI7CwO0BQFXfQ8mQeLw9c9H0EZQ0g1r8cEJ0V8p3R8N5rY5FCLN3U1M1R8f0AqJ8JqI1A6d4UR36vQ0s0M8Q/360fx360f',
-        'default' => '/images/skins/placeholder.png',
+    protected array $imagesByWeapon = [
+        'AK-47' => 'https://cdn.statically.io/gh/ByMyKel/counter-strike-image-api/main/assets/econ/default_generated/weapon_ak47_cu_ak47_cobra_light_large.png',
+        'AWP' => 'https://cdn.statically.io/gh/ByMyKel/counter-strike-image-api/main/assets/econ/default_generated/weapon_awp_cu_awp_asimov_light_large.png',
+        'M4A4' => 'https://cdn.statically.io/gh/ByMyKel/counter-strike-image-api/main/assets/econ/default_generated/weapon_m4a1_cu_m4a1_howl_light_large.png',
     ];
 
     public function run(): void
@@ -33,15 +29,8 @@ class SkinSeeder extends Seeder
                 'name' => $skin['name'],
                 'weapon_type' => $skin['weapon_type'],
                 'rarity' => $skin['rarity'],
-                'image' => $this->resolveImage($skin['weapon_type']),
+                'image' => $this->imagesByWeapon[$skin['weapon_type']] ?? 'https://cdn.statically.io/gh/ByMyKel/counter-strike-image-api/main/assets/econ/default_generated/weapon_ak47_cu_ak47_cobra_light_large.png',
             ]);
         }
-    }
-
-    protected function resolveImage(string $weaponType): string
-    {
-        $weaponKey = strtolower(str_replace(['-', ' '], '', $weaponType));
-
-        return $this->fallbackImages[$weaponKey] ?? $this->fallbackImages['default'];
     }
 }
