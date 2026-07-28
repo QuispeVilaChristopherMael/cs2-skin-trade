@@ -26,3 +26,14 @@ Route::get('/skins/create', function () {
 Route::get('/skins/1/edit', function () {
     return view('skins.edit');
 });
+
+Route::get('/skins/1', function () {
+    $skin = [
+        'name' => 'AK-47 | Redline',
+        'weapon_type' => 'AK-47',
+        'rarity' => 'Classified',
+        'image' => 'https://community.cloudflare.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1kBW9SFPWZQOFwFTk-1DBcoIvHY6NZFOx9khyIu5j65-i89agYbaTecXcXIeQmVLLDsbYXAzKPEs2Iv3ItPWQKlnKemzUpVOO9lRw27yUmIhryd8ZAeF0lZ_ekY0y3Y6xF6EVCU3bDwODP9EjaeC7QU8ELCiPTJ7hStvvyVdVw6RcZ7YIA/360fx360f',
+    ];
+
+    return view('skins.show', compact('skin'));
+});
