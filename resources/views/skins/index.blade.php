@@ -11,11 +11,19 @@
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
         @foreach ($skins as $skin)
+            @php
+                $imageSrc = $skin['image'] ?? null;
+
+                if ($imageSrc && !filter_var($imageSrc, FILTER_VALIDATE_URL) && !str_starts_with($imageSrc, 'data:')) {
+                    $imageSrc = asset($imageSrc);
+                }
+            @endphp
+
             <div class="bg-neutral-900 border border-neutral-800 rounded-lg overflow-hidden hover:border-orange-600/50 transition-colors group">
 
                 {{-- Imagen --}}
                 <div class="bg-neutral-800/50 h-40 flex items-center justify-center p-4">
-                    <img src="{{ $skin['image'] }}" alt="{{ $skin['name'] }}"
+                    <img src="{{ $imageSrc ?? '' }}" alt="{{ $skin['name'] }}"
                          class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform">
                 </div>
 
