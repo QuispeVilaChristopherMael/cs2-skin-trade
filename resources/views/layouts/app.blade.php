@@ -20,7 +20,7 @@
                     <span class="text-neutral-300 font-semibold text-xl">SkinTrade</span>
                 </a>
 
-                {{-- Links principales --}}
+                {{-- Links principales (desktop) --}}
                 <div class="hidden md:flex items-center gap-6">
                     <a href="{{ url('/') }}" class="text-neutral-300 hover:text-orange-500 transition-colors text-sm font-medium">
                         Catálogo
@@ -33,8 +33,8 @@
                     </a>
                 </div>
 
-                {{-- Usuario / Auth --}}
-                <div class="flex items-center gap-4">
+                {{-- Usuario / Auth (desktop) --}}
+                <div class="hidden md:flex items-center gap-4">
                     <a href="#" class="text-neutral-300 hover:text-white text-sm">
                         Iniciar sesión
                     </a>
@@ -43,9 +43,49 @@
                     </a>
                 </div>
 
+                {{-- Botón hamburguesa (mobile) --}}
+                <button id="menu-toggle" type="button" class="md:hidden text-neutral-300 hover:text-white">
+                    <svg id="icon-open" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="icon-close" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+
             </div>
+
+            {{-- Menú desplegable (mobile) --}}
+            <div id="mobile-menu" class="hidden md:hidden pb-4 space-y-3">
+                <a href="{{ url('/') }}" class="block text-neutral-300 hover:text-orange-500 transition-colors text-sm font-medium">
+                    Catálogo
+                </a>
+                <a href="#" class="block text-neutral-300 hover:text-orange-500 transition-colors text-sm font-medium">
+                    Mi Inventario
+                </a>
+                <a href="#" class="block text-neutral-300 hover:text-orange-500 transition-colors text-sm font-medium">
+                    Mercado
+                </a>
+                <div class="border-t border-neutral-800 pt-3 flex flex-col gap-2">
+                    <a href="#" class="text-neutral-300 hover:text-white text-sm">
+                        Iniciar sesión
+                    </a>
+                    <a href="#" class="bg-orange-600 hover:bg-orange-500 text-white text-sm font-medium px-4 py-2 rounded-md transition-colors text-center">
+                        Registrarse
+                    </a>
+                </div>
+            </div>
+
         </div>
     </nav>
+
+    <script>
+        document.getElementById('menu-toggle').addEventListener('click', function () {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+            document.getElementById('icon-open').classList.toggle('hidden');
+            document.getElementById('icon-close').classList.toggle('hidden');
+        });
+    </script>
 
     {{-- ALERTAS FLASH --}}
     <div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 mt-4">
