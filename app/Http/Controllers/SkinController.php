@@ -25,11 +25,11 @@ class SkinController extends Controller
 
         $skins = $query->paginate(12)->appends($request->query());
 
-        return view('catalog.index', compact('skins'));
+        return view('skins.index', compact('skins'));
     }
 
     public function show(Skin $skin)
     {
-        return view('catalog.show', compact('skin'));
+        return view('skins.show', compact('skin'));
     }
 }
