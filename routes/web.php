@@ -11,7 +11,11 @@ Route::get('/', function () {
 });
 
 Route::get('/skins', [SkinController::class, 'index'])->name('catalog.index');
+Route::get('/skins/create', [SkinController::class, 'create'])->name('skins.create');
+Route::post('/skins', [SkinController::class, 'store'])->name('skins.store');
 Route::get('/skins/{skin}', [SkinController::class, 'show'])->name('catalog.show');
+Route::get('/skins/{skin}/edit', [SkinController::class, 'edit'])->name('skins.edit');
+Route::put('/skins/{skin}', [SkinController::class, 'update'])->name('skins.update');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
