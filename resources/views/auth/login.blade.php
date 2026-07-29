@@ -1,47 +1,59 @@
-<x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+@extends('layouts.app')
 
-    <form method="POST" action="{{ route('login') }}">
+@section('title', 'Iniciar sesión - CS2 Skin Trade')
+
+@section('content')
+<div class="max-w-md mx-auto">
+    <h2 class="text-2xl font-bold text-neutral-100 mb-6">Iniciar sesión</h2>
+
+    {{-- Session Status --}}
+    @if (session('status'))
+        <div class="bg-green-900/40 border border-green-700 text-green-300 px-4 py-3 rounded-md mb-4 text-sm">
+            {{ session('status') }}
+        </div>
+    @endif
+
+    <form method="POST" action="{{ route('login') }}" class="space-y-4">
         @csrf
 
-        <!-- Email Address -->
+        {{-- Email Address --}}
         <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+            <label for="email" class="block text-sm font-medium text-neutral-300 mb-1">Email</label>
+            <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="username"
+                   class="block w-full rounded-md bg-neutral-900 border-neutral-700 text-neutral-100 focus:border-orange-500 focus:ring-orange-500">
+            @error('email')
+                <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
+            @enderror
         </div>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
-
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+        {{-- Password --}}
+        <div>
+            <label for="password" class="block text-sm font-medium text-neutral-300 mb-1">Contraseña</label>
+            <input id="password" type="password" name="password" required autocomplete="current-password"
+                   class="block w-full rounded-md bg-neutral-900 border-neutral-700 text-neutral-100 focus:border-orange-500 focus:ring-orange-500">
+            @error('password')
+                <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
+            @enderror
         </div>
 
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-            </label>
+        {{-- Remember Me --}}
+        <div class="flex items-center">
+            <input id="remember_me" type="checkbox" name="remember"
+                   class="rounded border-neutral-700 bg-neutral-900 text-orange-600 focus:ring-orange-500">
+            <label for="remember_me" class="ms-2 text-sm text-neutral-400">Recuérdame</label>
         </div>
 
-        <div class="flex items-center justify-end mt-4">
+        <div class="flex items-center justify-between mt-6">
             @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
+                <a class="text-sm text-neutral-400 hover:text-orange-500 underline" href="{{ route('password.request') }}">
+                    ¿Olvidaste tu contraseña?
                 </a>
             @endif
 
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
+            <button type="submit" class="bg-orange-600 hover:bg-orange-500 text-white text-sm font-medium px-4 py-2 rounded-md transition-colors">
+                Iniciar sesión
+            </button>
         </div>
     </form>
-</x-guest-layout>
+</div>
+@endsection

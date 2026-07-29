@@ -1,59 +1,50 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Profile') }}
-        </h2>
-    </x-slot>
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    <h3 class="text-lg font-medium text-gray-900">Mi Saldo</h3>
-                    <p class="mt-2 text-2xl font-bold text-green-600">
-                        ${{ number_format($user->balance, 2) }}
-                    </p>
-                </div>
-            </div>
+@extends('layouts.app')
 
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    <h3 class="text-lg font-medium text-gray-900">Mi Inventario</h3>
+@section('title', 'Mi Perfil - CS2 Skin Trade')
 
-                    @if($inventario->isEmpty())
-                        <p class="mt-4 text-gray-500">No tienes skins en tu inventario todavía.</p>
-                    @else
-                        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            @foreach($inventario as $item)
-                                <div class="border rounded-lg p-3">
-                                    <p class="font-semibold">{{ $item->skin->name }}</p>
-                                    <p class="text-sm text-gray-600">{{ $item->skin->weapon_type }} — {{ $item->skin->rarity }}</p>
-                                    <p class="text-xs text-gray-500">Desgaste: {{ $item->wear }}</p>
-                                    @if($item->is_stat_trak)
-                                        <span class="inline-block mt-1 text-xs bg-orange-100 text-orange-700 px-2 py-1 rounded">StatTrak™</span>
-                                    @endif
-                                    <span class="inline-block mt-1 text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded">{{ $item->status }}</span>
-                                </div>
-                            @endforeach
-                        </div>
-                    @endif
-                </div>
-            </div>
+@section('content')
+<div class="space-y-6">
+    <h2 class="text-2xl font-bold text-neutral-100 mb-2">Mi Perfil</h2>
 
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-profile-information-form')
-                </div>
-            </div>
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-password-form')
-                </div>
-            </div>
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.delete-user-form')
-                </div>
-            </div>
-        </div>
+    <div class="bg-neutral-900 border border-neutral-800 rounded-lg p-6">
+        <h3 class="text-lg font-medium text-neutral-100">Mi Saldo</h3>
+        <p class="mt-2 text-2xl font-bold text-orange-500">
+            ${{ number_format($user->balance, 2) }}
+        </p>
     </div>
-</x-app-layout>
+
+    <div class="bg-neutral-900 border border-neutral-800 rounded-lg p-6">
+        <h3 class="text-lg font-medium text-neutral-100">Mi Inventario</h3>
+
+        @if($inventario->isEmpty())
+            <p class="mt-4 text-neutral-500">No tienes skins en tu inventario todavía.</p>
+        @else
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                @foreach($inventario as $item)
+                    <div class="border border-neutral-700 rounded-lg p-3 bg-neutral-950">
+                        <p class="font-semibold text-neutral-100">{{ $item->skin->name }}</p>
+                        <p class="text-sm text-neutral-400">{{ $item->skin->weapon_type }} — {{ $item->skin->rarity }}</p>
+                        <p class="text-xs text-neutral-500">Desgaste: {{ $item->wear }}</p>
+                        @if($item->is_stat_trak)
+                            <span class="inline-block mt-1 text-xs bg-orange-900/40 text-orange-400 px-2 py-1 rounded">StatTrak™</span>
+                        @endif
+                        <span class="inline-block mt-1 text-xs bg-neutral-800 text-neutral-400 px-2 py-1 rounded">{{ $item->status }}</span>
+                    </div>
+                @endforeach
+            </div>
+        @endif
+    </div>
+
+    <div class="bg-neutral-900 border border-neutral-800 rounded-lg p-6">
+        @include('profile.partials.update-profile-information-form')
+    </div>
+
+    <div class="bg-neutral-900 border border-neutral-800 rounded-lg p-6">
+        @include('profile.partials.update-password-form')
+    </div>
+
+    <div class="bg-neutral-900 border border-neutral-800 rounded-lg p-6">
+        @include('profile.partials.delete-user-form')
+    </div>
+</div>
+@endsection
