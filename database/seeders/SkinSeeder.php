@@ -32,7 +32,7 @@ class SkinSeeder extends Seeder
             ->groupBy(fn($skin) => $skin['weapon']['name'] ?? 'Desconocido')
             ->shuffle()
             ->map(fn($grupo) => $grupo->random())
-            ->take(12);
+            ->take(120);
 
         foreach ($skins as $skin) {
             $rarity = $skin['rarity']['name'] ?? 'Desconocida';

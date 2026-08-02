@@ -15,13 +15,17 @@ class SkinController extends Controller
         if ($request->filled('name')) {
             $query->where('name', 'like', '%'.$request->string('name').'%');
         }
-
         if ($request->filled('rarity')) {
             $query->where('rarity', $request->string('rarity'));
         }
-
         if ($request->filled('weapon_type')) {
             $query->where('weapon_type', $request->string('weapon_type'));
+        }
+        if ($request->filled('precio_min')) {
+            $query->where('price', '>=', $request->float('precio_min'));
+        }
+        if ($request->filled('precio_max')) {
+            $query->where('price', '<=', $request->float('precio_max'));
         }
 
         $skins = $query->paginate(12)->appends($request->query());
@@ -32,12 +36,12 @@ class SkinController extends Controller
             }
         }
 
-        return view('catalog.index', compact('skins'));
+        return view('skins.index', compact('skins'));
     }
 
     public function show(Skin $skin)
     {
-        return view('catalog.show', compact('skin'));
+        return view('skins.show', compact('skin'));
     }
 
     public function proxyImage(Request $request)
@@ -50,7 +54,6 @@ class SkinController extends Controller
 
         try {
             $response = Http::get($url);
-
             if ($response->successful()) {
                 return response($response->body(), 200)
                     ->header('Content-Type', $response->header('Content-Type') ?? 'image/png');
