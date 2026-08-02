@@ -29,8 +29,8 @@
                         <a href="{{ route('inventory.index') }}" class="text-neutral-300 hover:text-orange-500 transition-colors text-sm font-medium">
                             Mi Inventario
                         </a>
-                        <a href="{{ route('listings.index') }}" class="text-neutral-300 hover:text-orange-500 transition-colors text-sm font-medium">
-                            Mercado
+                        <a href="{{ route('profile.edit') }}" class="text-neutral-300 hover:text-orange-500 transition-colors text-sm font-medium">
+                            Mi Perfil
                         </a>
                     @endauth
                 </div>
@@ -77,8 +77,8 @@
                     <a href="{{ route('inventory.index') }}" class="block text-neutral-300 hover:text-orange-500 transition-colors text-sm font-medium">
                         Mi Inventario
                     </a>
-                    <a href="{{ route('listings.index') }}" class="block text-neutral-300 hover:text-orange-500 transition-colors text-sm font-medium">
-                        Mercado
+                    <a href="{{ route('profile.edit') }}" class="block text-neutral-300 hover:text-orange-500 transition-colors text-sm font-medium">
+                        Mi Perfil
                     </a>
                 @endauth
                 <div class="border-t border-neutral-800 pt-3 flex flex-col gap-2">

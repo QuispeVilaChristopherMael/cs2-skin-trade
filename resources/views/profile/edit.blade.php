@@ -11,6 +11,21 @@
         <p class="mt-2 text-2xl font-bold text-orange-500">
             ${{ number_format($user->balance, 2) }}
         </p>
+
+        <form method="POST" action="{{ route('saldo.recargar') }}" class="mt-4 flex items-end gap-3">
+            @csrf
+            <div>
+                <label for="monto" class="block text-sm font-medium text-neutral-300 mb-1">Recargar saldo</label>
+                <input type="number" id="monto" name="monto" min="1" max="10000" step="0.01" placeholder="Ej: 100"
+                       class="rounded-md bg-neutral-950 border-neutral-700 text-neutral-100 focus:border-orange-500 focus:ring-orange-500 w-40">
+            </div>
+            <button type="submit" class="bg-orange-600 hover:bg-orange-500 text-white text-sm font-medium px-4 py-2 rounded-md transition-colors">
+                Recargar
+            </button>
+        </form>
+        @error('monto')
+            <p class="text-red-400 text-sm mt-2">{{ $message }}</p>
+        @enderror
     </div>
 
     <div class="bg-neutral-900 border border-neutral-800 rounded-lg p-6">
