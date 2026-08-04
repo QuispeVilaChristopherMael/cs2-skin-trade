@@ -37,6 +37,12 @@
             <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 @foreach($inventario as $item)
                     <div class="border border-neutral-700 rounded-lg p-3 bg-neutral-950">
+                        <div class="bg-neutral-900 h-24 flex items-center justify-center rounded mb-2 p-2 overflow-hidden">
+                            <img src="{{ route('skin.image', ['url' => $item->skin->image]) }}"
+                                 alt="{{ $item->skin->name }}"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/400x300/18181b/f97316?text=CS2+Skin';"
+                                 class="max-h-full max-w-full object-contain">
+                        </div>
                         <p class="font-semibold text-neutral-100">{{ $item->skin->name }}</p>
                         <p class="text-sm text-neutral-400">{{ $item->skin->weapon_type }} — {{ $item->skin->rarity }}</p>
                         <p class="text-xs text-neutral-500">Desgaste: {{ $item->wear }}</p>
