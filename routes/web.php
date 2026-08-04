@@ -2,18 +2,48 @@
 
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\ListingController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SkinController;
+use App\Http\Controllers\TradeController;
+use App\Http\Controllers\Admin\BugReportController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('home');
 });
+
+Route::get('/skin-image', [SkinController::class, 'proxyImage'])->name('skin.image');
+
+Route::get('/skins', [SkinController::class, 'index'])->name('skins.index');
+Route::get('/skins/{skin}', [SkinController::class, 'show'])->name('skins.show');
+
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory.index');
+    Route::post('/inventory/reportar', [InventoryController::class, 'store'])->name('inventory.store');
+
     Route::post('/listings', [ListingController::class, 'store'])->name('listings.store');
+    Route::get('/listings', [ListingController::class, 'index'])->name('listings.index');
     Route::post('/listings/{listing}/purchase', [ListingController::class, 'purchase'])->name('listings.purchase');
+
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    Route::post('/skins/{skin}/comprar', [TradeController::class, 'comprar'])->name('skins.comprar');
+    Route::post('/saldo/recargar', [TradeController::class, 'recargarSaldo'])->name('saldo.recargar');
 });
 
-Route::get('/catalog', [SkinController::class, 'index'])->name('catalog.index');
-Route::get('/catalog/{skin}', [SkinController::class, 'show'])->name('catalog.show');
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/bug-reports', [BugReportController::class, 'index'])->name('bug-reports.index');
+    Route::get('/bug-reports/create', [BugReportController::class, 'create'])->name('bug-reports.create');
+    Route::post('/bug-reports', [BugReportController::class, 'store'])->name('bug-reports.store');
+    Route::get('/bug-reports/{bugReport}', [BugReportController::class, 'show'])->name('bug-reports.show');
+    Route::patch('/bug-reports/{bugReport}', [BugReportController::class, 'update'])->name('bug-reports.update');
+    Route::delete('/bug-reports/{bugReport}', [BugReportController::class, 'destroy'])->name('bug-reports.destroy');
+});
+
+require __DIR__.'/auth.php';

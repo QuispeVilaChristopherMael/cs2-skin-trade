@@ -27,6 +27,11 @@ class User extends Authenticatable
         return $this->hasMany(Listing::class, 'seller_id');
     }
 
+    public function bugReports(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(BugReport::class);
+    }
+
     /**
      * Get the attributes that should be cast.
      *

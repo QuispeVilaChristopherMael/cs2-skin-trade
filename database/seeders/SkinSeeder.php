@@ -2,29 +2,48 @@
 
 namespace Database\Seeders;
 
+use App\Models\Skin;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Http;
-use App\Models\Skin;
 
 class SkinSeeder extends Seeder
 {
+    protected array $preciosPorRareza = [
+        'Consumer Grade' => 10.00,
+        'Industrial Grade' => 25.00,
+        'Mil-Spec Grade' => 50.00,
+        'Restricted' => 100.00,
+        'Classified' => 250.00,
+        'Covert' => 500.00,
+        'Contraband' => 1000.00,
+        'Extraordinary' => 800.00, // guantes y cuchillos suelen venir bajo esta categoría
+    ];
+
     public function run(): void
     {
-        // Usamos la URL raw oficial del repositorio de ByMykel
         $response = Http::get('https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/skins.json');
 
-        if ($response->successful()) {
-            $skins = $response->json();
+        if (! $response->successful()) {
+            $this->command->error('No se pudo obtener datos de la API de CS2.');
+            return;
+        }
 
-            // Tomamos las primeras 30 skins para el seeder
-            foreach (array_slice($skins, 0, 30) as $item) {
-                Skin::create([
-                    'name'        => $item['name'] ?? 'Unknown Skin',
-                    'weapon_type' => $item['category']['name'] ?? 'Weapon',
-                    'rarity'      => $item['rarity']['name'] ?? 'Common',
-                    'image'       => $item['image'] ?? null,
-                ]);
-            }
+        $skins = collect($response->json())
+            ->groupBy(fn($skin) => $skin['weapon']['name'] ?? 'Desconocido')
+            ->shuffle()
+            ->map(fn($grupo) => $grupo->random())
+            ->take(120);
+
+        foreach ($skins as $skin) {
+            $rarity = $skin['rarity']['name'] ?? 'Desconocida';
+
+            Skin::create([
+                'name' => $skin['name'] ?? 'Skin sin nombre',
+                'weapon_type' => $skin['weapon']['name'] ?? 'Desconocido',
+                'rarity' => $rarity,
+                'price' => $this->preciosPorRareza[$rarity] ?? 10.00,
+                'image' => $skin['image'] ?? null,
+            ]);
         }
     }
 }
