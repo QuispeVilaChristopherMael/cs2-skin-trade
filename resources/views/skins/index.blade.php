@@ -61,7 +61,7 @@
                 {{-- Info --}}
                 <div class="p-4">
                     <p class="text-neutral-500 text-xs uppercase tracking-wide mb-1">
-                        {{ $skin['weapon_type'] }}
+                        {{ $skin->weapon_type }}
                     </p>
                     <a href="{{ route('skins.show', $skin['id']) }}" class="block">
                         <h2 class="text-white font-semibold text-sm mb-2 truncate hover:text-orange-500 transition-colors">
@@ -78,10 +78,10 @@
                             'Covert' => 'bg-red-700 text-red-100',
                             'Extraordinary' => 'bg-amber-700 text-amber-100',
                         ];
-                        $rarityClass = $rarityColors[$skin['rarity']] ?? 'bg-neutral-700 text-neutral-200';
+                        $rarityClass = $rarityColors[$skin->rarity] ?? 'bg-neutral-700 text-neutral-200';
                     @endphp
                     <span class="inline-block text-xs font-medium px-2 py-1 rounded {{ $rarityClass }}">
-                        {{ $skin['rarity'] }}
+                        {{ $skin->rarity }}
                     </span>
 
                     <div class="mt-3 flex items-center justify-between">

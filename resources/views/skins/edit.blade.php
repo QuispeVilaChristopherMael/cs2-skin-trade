@@ -8,24 +8,13 @@
 
         <h1 class="text-2xl font-bold text-white mb-6">Editar Skin</h1>
 
-        @php
-            // Dato de prueba, mientras se conecta con el backend real
-            $skin = [
-                'id' => 1,
-                'name' => 'AK-47 | Redline',
-                'weapon_type' => 'AK-47',
-                'rarity' => 'Classified',
-                'image' => 'https://community.cloudflare.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1kBW9SFPWZQOFwFTk-1DBcoIvHY6NZFOx9khyIu5j65-i89agYbaTecXcXIeQmVLLDsbYXAzKPEs2Iv3ItPWQKlnKemzUpVOO9lRw27yUmIhryd8ZAeF0lZ_ekY0y3Y6xF6EVCU3bDwODP9EjaeC7QU8ELCiPTJ7hStvvyVdVw6RcZ7YIA/360fx360f',
-            ];
-        @endphp
-
-        <form action="#" method="POST" class="bg-neutral-900 border border-neutral-800 rounded-lg p-6 space-y-5">
+        <form action="{{ route('skins.update', $skin) }}" method="POST" class="bg-neutral-900 border border-neutral-800 rounded-lg p-6 space-y-5">
             @csrf
             @method('PUT')
 
             {{-- Preview de imagen actual --}}
             <div class="flex justify-center bg-neutral-800/50 rounded-md p-4">
-                <img src="{{ $skin['image'] }}" alt="{{ $skin['name'] }}" class="h-32 object-contain">
+                <img src="{{ $skin->image }}" alt="{{ $skin->name }}" class="h-32 object-contain">
             </div>
 
             {{-- Nombre --}}
@@ -33,7 +22,7 @@
                 <label for="name" class="block text-sm font-medium text-neutral-300 mb-1">
                     Nombre de la skin
                 </label>
-                <input type="text" name="name" id="name" value="{{ $skin['name'] }}"
+                <input type="text" name="name" id="name" value="{{ old('name', $skin->name) }}"
                        class="w-full bg-neutral-800 border border-neutral-700 rounded-md px-3 py-2 text-white placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-orange-600">
             </div>
 
@@ -42,7 +31,7 @@
                 <label for="weapon_type" class="block text-sm font-medium text-neutral-300 mb-1">
                     Tipo de arma
                 </label>
-                <input type="text" name="weapon_type" id="weapon_type" value="{{ $skin['weapon_type'] }}"
+                <input type="text" name="weapon_type" id="weapon_type" value="{{ old('weapon_type', $skin->weapon_type) }}"
                        class="w-full bg-neutral-800 border border-neutral-700 rounded-md px-3 py-2 text-white placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-orange-600">
             </div>
 
@@ -53,8 +42,8 @@
                 </label>
                 <select name="rarity" id="rarity"
                         class="w-full bg-neutral-800 border border-neutral-700 rounded-md px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-orange-600">
-                    @foreach (['Consumer Grade', 'Industrial Grade', 'Mil-Spec', 'Restricted', 'Classified', 'Covert'] as $rarity)
-                        <option value="{{ $rarity }}" {{ $skin['rarity'] === $rarity ? 'selected' : '' }}>
+                    @foreach (['Consumer Grade', 'Industrial Grade', 'Mil-Spec', 'Restricted', 'Classified', 'Covert', 'Extraordinary', 'Contraband'] as $rarity)
+                        <option value="{{ $rarity }}" {{ old('rarity', $skin->rarity) === $rarity ? 'selected' : '' }}>
                             {{ $rarity }}
                         </option>
                     @endforeach
@@ -66,7 +55,7 @@
                 <label for="image" class="block text-sm font-medium text-neutral-300 mb-1">
                     URL de la imagen
                 </label>
-                <input type="text" name="image" id="image" value="{{ $skin['image'] }}"
+                <input type="text" name="image" id="image" value="{{ old('image', $skin->image) }}"
                        class="w-full bg-neutral-800 border border-neutral-700 rounded-md px-3 py-2 text-white placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-orange-600">
             </div>
 
