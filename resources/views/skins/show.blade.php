@@ -1,5 +1,11 @@
 @extends('layouts.app')
+<<<<<<< HEAD
 @section('title', $skin->name)
+=======
+
+@section('title', $skin->name)
+
+>>>>>>> origin/main
 @section('content')
     @php
         $rarityColors = [
@@ -13,16 +19,25 @@
         ];
         $rarityClass = $rarityColors[$skin->rarity] ?? 'bg-neutral-700 text-neutral-200';
     @endphp
+<<<<<<< HEAD
     <a href="{{ route('skins.index') }}" class="text-neutral-400 hover:text-orange-500 text-sm inline-flex items-center gap-1 mb-6 transition-colors">
+=======
+
+    <a href="{{ route('catalog.index') }}" class="text-neutral-400 hover:text-orange-500 text-sm inline-flex items-center gap-1 mb-6 transition-colors">
+>>>>>>> origin/main
         &larr; Volver al catálogo
     </a>
     <div class="bg-neutral-900 border border-neutral-800 rounded-lg overflow-hidden md:flex">
         {{-- Imagen grande --}}
         <div class="bg-neutral-800/50 md:w-1/2 flex items-center justify-center p-10">
+<<<<<<< HEAD
             <img src="{{ route('skin.image', ['url' => $skin->image]) }}"
                  alt="{{ $skin->name }}"
                  onerror="this.onerror=null; this.src='https://placehold.co/400x300/18181b/f97316?text=CS2+Skin';"
                  class="max-h-72 object-contain">
+=======
+            <img src="{{ $skin->image }}" alt="{{ $skin->name }}" class="max-h-72 object-contain">
+>>>>>>> origin/main
         </div>
         {{-- Info --}}
         <div class="p-8 md:w-1/2">
@@ -43,6 +58,7 @@
                 <div class="flex justify-between text-sm">
                     <span class="text-neutral-500">Rareza</span>
                     <span class="text-neutral-200">{{ $skin->rarity }}</span>
+<<<<<<< HEAD
                 </div>
                 <div class="flex justify-between text-sm">
                     <span class="text-neutral-500">Precio</span>
@@ -65,6 +81,10 @@
                     </a>
                 @endauth
             </div>
+=======
+                </div>
+            </div>
+>>>>>>> origin/main
         </div>
     </div>
 @endsection

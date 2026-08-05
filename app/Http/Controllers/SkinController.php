@@ -30,12 +30,15 @@ class SkinController extends Controller
 
         $skins = $query->paginate(12)->appends($request->query());
 
+<<<<<<< HEAD
         foreach ($skins as $skin) {
             if (empty($skin->image) || ! is_string($skin->image)) {
                 $skin->image = 'https://cdn.statically.io/gh/ByMyKel/counter-strike-image-api/main/assets/econ/default_generated/weapon_ak47_cu_ak47_cobra_light_large.png';
             }
         }
 
+=======
+>>>>>>> origin/main
         return view('skins.index', compact('skins'));
     }
 
@@ -44,6 +47,7 @@ class SkinController extends Controller
         return view('skins.show', compact('skin'));
     }
 
+<<<<<<< HEAD
     public function proxyImage(Request $request)
     {
         $url = $request->query('url');
@@ -62,5 +66,43 @@ class SkinController extends Controller
         }
 
         return redirect('https://placehold.co/400x300/18181b/f97316?text=CS2+Skin');
+=======
+    public function create()
+    {
+        return view('skins.create');
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'weapon_type' => ['required', 'string', 'max:255'],
+            'rarity' => ['required', 'string', 'max:255'],
+            'image' => ['nullable', 'string', 'max:2048'],
+        ]);
+
+        $skin = Skin::create($validated);
+
+        return redirect()->route('catalog.show', $skin)->with('success', 'Skin creada correctamente.');
+    }
+
+    public function edit(Skin $skin)
+    {
+        return view('skins.edit', compact('skin'));
+    }
+
+    public function update(Request $request, Skin $skin)
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'weapon_type' => ['required', 'string', 'max:255'],
+            'rarity' => ['required', 'string', 'max:255'],
+            'image' => ['nullable', 'string', 'max:2048'],
+        ]);
+
+        $skin->update($validated);
+
+        return redirect()->route('catalog.show', $skin)->with('success', 'Skin actualizada correctamente.');
+>>>>>>> origin/main
     }
 }

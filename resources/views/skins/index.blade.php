@@ -6,12 +6,19 @@
         <span class="text-neutral-400 text-sm">{{ $skins->total() }} resultados</span>
     </div>
 
+<<<<<<< HEAD
     <form method="GET" action="{{ route('skins.index') }}" class="bg-neutral-900 border border-neutral-800 rounded-lg p-4 mb-6 flex flex-wrap gap-4 items-end">
         <div>
             <label class="block text-xs text-neutral-400 mb-1">Nombre</label>
             <input type="text" name="name" value="{{ request('name') }}" placeholder="Buscar skin..."
                    class="rounded-md bg-neutral-950 border-neutral-700 text-neutral-100 text-sm focus:border-orange-500 focus:ring-orange-500 w-40">
         </div>
+=======
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        @foreach ($skins as $skin)
+            <a href="{{ route('catalog.show', $skin) }}"
+               class="bg-neutral-900 border border-neutral-800 rounded-lg overflow-hidden hover:border-orange-600/50 transition-colors group">
+>>>>>>> origin/main
 
         <div>
             <label class="block text-xs text-neutral-400 mb-1">Rareza</label>
@@ -51,23 +58,35 @@
             <div class="bg-neutral-900 border border-neutral-800 rounded-lg overflow-hidden hover:border-orange-600/50 transition-colors group">
                 {{-- Imagen --}}
                 <div class="bg-neutral-800/50 h-40 flex items-center justify-center p-4">
+<<<<<<< HEAD
                     <img 
                         src="{{ route('skin.image', ['url' => $skin['image_url'] ?? $skin['image'] ?? '']) }}" 
                         alt="{{ $skin['name'] ?? 'CS2 Skin' }}" 
                         onerror="this.onerror=null; this.src='https://placehold.co/400x300/18181b/f97316?text=CS2+Skin';"
                         class="w-full h-full object-contain"
                     >
+=======
+                    <img src="{{ $skin->image }}" alt="{{ $skin->name }}"
+                         class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform">
+>>>>>>> origin/main
                 </div>
                 {{-- Info --}}
                 <div class="p-4">
                     <p class="text-neutral-500 text-xs uppercase tracking-wide mb-1">
-                        {{ $skin['weapon_type'] }}
+                        {{ $skin->weapon_type }}
                     </p>
+<<<<<<< HEAD
                     <a href="{{ route('skins.show', $skin['id']) }}" class="block">
                         <h2 class="text-white font-semibold text-sm mb-2 truncate hover:text-orange-500 transition-colors">
                             {{ $skin['name'] }}
                         </h2>
                     </a>
+=======
+                    <h2 class="text-white font-semibold text-sm mb-2 truncate">
+                        {{ $skin->name }}
+                    </h2>
+
+>>>>>>> origin/main
                     @php
                         $rarityColors = [
                             'Consumer Grade' => 'bg-neutral-600 text-neutral-200',
@@ -78,12 +97,13 @@
                             'Covert' => 'bg-red-700 text-red-100',
                             'Extraordinary' => 'bg-amber-700 text-amber-100',
                         ];
-                        $rarityClass = $rarityColors[$skin['rarity']] ?? 'bg-neutral-700 text-neutral-200';
+                        $rarityClass = $rarityColors[$skin->rarity] ?? 'bg-neutral-700 text-neutral-200';
                     @endphp
                     <span class="inline-block text-xs font-medium px-2 py-1 rounded {{ $rarityClass }}">
-                        {{ $skin['rarity'] }}
+                        {{ $skin->rarity }}
                     </span>
 
+<<<<<<< HEAD
                     <div class="mt-3 flex items-center justify-between">
                         <span class="text-orange-500 font-bold text-sm">
                             ${{ number_format($skin['price'], 2) }}
@@ -112,4 +132,15 @@
     <div class="mt-8">
         {{ $skins->links() }}
     </div>
+=======
+            </a>
+        @endforeach
+    </div>
+
+    {{-- Paginación --}}
+    <div class="mt-8">
+        {{ $skins->links() }}
+    </div>
+
+>>>>>>> origin/main
 @endsection
